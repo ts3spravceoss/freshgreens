@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!body['Jméno postavy']||!body['Telefon (IC)']){feedback('Vyplňte jméno postavy a herní telefon.','error');return}
 const form = document.createElement('form');
 form.method = 'POST';
-form.action = 'https://formsubmit.co/' + recipient;
+form.action = 'https://formspree.io/f/xdezlokp';
 
 for (const [key, value] of Object.entries(body)) {
     const input = document.createElement('input');
