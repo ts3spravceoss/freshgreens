@@ -30,18 +30,18 @@
 <section id="objednavka" class="section"><div class="wrap"><div class="section-title"><div><h2>Vaše objednávka</h2><p>Objednávku vyřídíme po potvrzení dostupnosti a termínu.</p></div></div><div class="order-grid">
 <div class="panel"><h3>Vybrané potraviny</h3><div id="cart"></div><div class="order-total"><span>Celkem</span><span id="total">—</span></div><p class="hint">Konečnou cenu a dostupnost potvrdíme při vyřízení objednávky.</p><a class="button secondary" href="#nabidka" style="margin-top:18px">Přidat další potraviny</a></div>
 <form class="panel" id="orderForm"><h3>Kontaktní údaje</h3><div class="form-grid">
-<label class="field">Jméno a příjmení (IC)<input name="name" required maxlength="100" placeholder="Jméno postavy" autocomplete="off"></label>
-<label class="field">Telefon (IC)<input name="phone" type="tel" required maxlength="50" placeholder="Herní telefon" autocomplete="off"></label>
+<label class="field">Jméno a příjmení <input name="name" required maxlength="100" placeholder="Vaše jméno a příjmení" autocomplete="off"></label>
+<label class="field">Telefon <input name="phone" type="tel" required maxlength="50" placeholder="Telefonní číslo" autocomplete="off"></label>
 <label class="field full">E-mail (post.ic)
     <input name="postic" type="email" placeholder="jmeno@post.ic" maxlength="100">
 </label>
 <label class="field full">Poznámka k objednávce (nepovinné)<textarea name="note" maxlength="1000" placeholder="Například preferovaný čas vyzvednutí…"></textarea></label>
-</div><p class="hint">Zadávejte pouze herní údaje. Objednávka je žádostí o potvrzení, nikoli rezervací skladu. Údaje z formuláře budou předány službě FormSubmit pro doručení obchodu.</p>
+</div><p class="hint"> Odesláním objednávky souhlasíte se zpracováním svých osobních údajů za účelem vyřízení objednávky a následného kontaktování ohledně objednaných produktů. Zároveň berete na vědomí, že informace o možnosti vyzvednutí objednávky vám může být doručena až do jednoho týdne od jejího odeslání.</p>
 <div class="submit-row"><button type="submit" class="button" id="submit">Odeslat objednávku <span aria-hidden="true">→</span></button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
 </form>
 </div></div></section>
 <section id="kontakt" class="section"><div class="wrap contact"><div><h2>O Fresh Greens</h2><p>Fresh Greens je obchod zaměřený na čerstvé ovoce, zeleninu a další potraviny. Naším cílem je nabídnout přehledný výběr a pohodlné objednávání.</p></div><div class="details" id="details"><div class="detail"><span>Objednávky</span><strong>Prostřednictvím formuláře na tomto webu</strong></div></div></div></section>
-</main><footer class="site-footer"><div class="wrap footer-row"><strong>Fresh Greens</strong><span>Fiktivní obchod • Roleplay / SkimoRP</span><a href="#uvod">Zpět nahoru ↑</a></div></footer>
+</main><footer class="site-footer"><div class="wrap footer-row"><strong>Fresh Greens</strong><span>Provozovatelem této webové stránky je • Mgr. Elizabeth Hawkins</span><a href="#uvod">Zpět nahoru ↑</a></div></footer>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     e.preventDefault();if(!ready()||!cart.size||sending)return;
     const fd=new FormData(e.target);const lines=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id);return p.name+': '+q+' '+p.unit});
     const body={_subject:cfg.demo?'Fresh Greens – ZKUŠEBNÍ objednávka':'Fresh Greens – nová objednávka',_template:'table','Jméno postavy':String(fd.get('name')).trim(),'Telefon (IC)':String(fd.get('phone')).trim(),'Potraviny':lines.join('\n'),'Předběžná cena':$('total').textContent,'Poznámka':String(fd.get('note')).trim()||'Bez poznámky'};
-    if(!body['Jméno postavy']||!body['Telefon (IC)']){feedback('Vyplňte jméno postavy a herní telefon.','error');return}
+    if(!body['Jméno postavy']||!body['Telefonní číslo']){feedback('Vyplňte jméno postavy a vaše telefonní číslo.','error');return}
 body['E-mail (post.ic)'] = String(fd.get('postic') || '').trim() || 'Neuveden';
 const form = document.createElement('form');
 form.method = 'POST';
