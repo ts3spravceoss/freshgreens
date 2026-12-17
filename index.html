@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e2c">
+<meta name="description" content="Fresh Greens – přehled nabídky čerstvého ovoce a zeleniny a objednávky.">
+<title>Fresh Greens | Ovoce a zelenina</title>
+<style>
+:root{--green:#204a35;--dark:#163b2b;--sage:#dfe9d7;--lime:#d8e9b5;--cream:#f7f6ef;--white:#fff;--text:#203125;--muted:#607064;--border:#dfe4d9;--orange:#946014;--red:#a44c41;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--cream)}button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8faa65;outline-offset:3px}.wrap{max-width:1180px;width:calc(100% - 48px);margin:auto}header{position:sticky;top:0;z-index:10;background:#f7f6eff5;border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:77px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.7px;font-size:23px;white-space:nowrap}.brandmark{background:var(--green);color:white;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;font-size:23px}.brandmark:before{content:"";display:block;width:17px;height:23px;border:2px solid white;border-radius:90% 0 90% 20%;transform:rotate(22deg);background:linear-gradient(115deg,transparent 47%,white 48%,white 53%,transparent 54%)}nav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:650}nav a:hover{color:#699044}.button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;background:var(--green);color:white;border:1px solid transparent;border-radius:9px;padding:10px 19px;font-weight:700;line-height:1.3;transition:background .15s,transform .15s}.button:hover:not(:disabled){background:#386748;transform:translateY(-1px)}.secondary{background:transparent;color:var(--green);border-color:#b9c9b8}.secondary:hover:not(:disabled){background:#e5edde}.cart-count{background:#dce7cf;color:#21412c;border-radius:20px;padding:2px 8px;font-size:12px;min-width:23px;text-align:center}.hero{padding:42px 0 56px}.hero-inner{display:grid;grid-template-columns:1fr 1fr;min-height:420px;overflow:hidden;border-radius:25px;background:#dfe8d5}.hero-copy{padding:clamp(28px,5.5vw,68px);align-self:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#54724c;margin:0 0 12px}.hero h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.09;letter-spacing:-1.6px;color:var(--dark)}.hero h1{font-size:clamp(42px,5.3vw,74px);margin:0 0 20px}.hero p:not(.eyebrow){color:#435a44;max-width:410px;font-size:17px;margin:0 0 26px}.hero-photo{background:#b2c2a5 url('hero.webp') center/cover no-repeat;min-height:300px}.actions{display:flex;gap:12px;flex-wrap:wrap}.section{padding:20px 0 64px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.section-title h2,h2{font-size:clamp(30px,4vw,47px);margin:0 0 8px}.section-title p,.sub{margin:0;color:var(--muted)}.timestamp{font-size:13px;color:var(--muted);white-space:nowrap}.demo{border:1px solid #e8d2a9;background:#fff2dc;border-radius:10px;font-size:14px;padding:11px 15px;margin-bottom:18px;color:#73511c}.filters{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 22px;flex-wrap:wrap}.tabs{display:flex;flex-wrap:wrap;gap:6px}.tab{border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--green);padding:9px 16px;font-size:14px;font-weight:650}.tab.active{background:var(--green);color:white;border-color:var(--green)}.search{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.search input{width:205px;border:1px solid var(--border);background:white;border-radius:8px;padding:10px 13px}.check{display:flex;align-items:center;font-size:14px;gap:7px;cursor:pointer}.check input{accent-color:var(--green)}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--border);border-radius:15px;padding:18px;display:flex;flex-direction:column;min-width:0}.product-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4px;margin-bottom:15px}.food{display:grid;place-items:center;background:var(--cream);border-radius:12px;width:64px;height:64px;font-size:35px;flex-shrink:0}.status{border-radius:20px;padding:5px 8px;font-size:11px;font-weight:750;line-height:1.3;white-space:normal;text-align:center}.available{color:#376b41;background:#edf5e6}.limited{color:var(--orange);background:#fff1d8}.unavailable{color:var(--red);background:#f9e9e4}.unknown{background:#eee;color:#666}.category{font-size:12px;color:#788477}.product h3{margin:2px 0 2px;font-size:19px;letter-spacing:-.4px}.price{color:var(--muted);font-size:14px;margin:0 0 16px}.product .button{margin-top:auto;width:100%;font-size:14px;padding:9px}.no-results{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed var(--border);border-radius:14px;color:var(--muted)}.order-grid{display:grid;grid-template-columns:.87fr 1.13fr;gap:24px;align-items:start}.panel{background:white;border:1px solid var(--border);padding:25px;border-radius:var(--radius)}.panel h3{margin:0 0 15px;font-size:21px;letter-spacing:-.5px}.cart-line{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:13px 0;border-bottom:1px solid #e9eee7}.cart-line strong{display:block}.cart-line small{color:var(--muted)}.stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden}.stepper button,.remove{padding:7px 10px;border:0;background:#f5f7f2;color:var(--green);font-weight:bold}.stepper input{width:49px;min-width:0;text-align:center;border:0;padding:5px;appearance:textfield}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{appearance:none}.remove{background:none;color:var(--red)}.empty-cart{color:var(--muted);padding:18px 0}.order-total{display:flex;justify-content:space-between;gap:12px;padding:20px 0 4px;font-weight:700}.hint{font-size:13px;color:var(--muted);margin:10px 0 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:650;min-width:0}.field.full{grid-column:1/-1}.field input,.field textarea,.field select{background:#f9faf7;border:1px solid var(--border);border-radius:8px;padding:11px 12px;width:100%;color:var(--text);font-weight:400}.field textarea{min-height:90px;resize:vertical}.submit-row{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.feedback{margin:12px 0 0;font-size:14px;white-space:pre-wrap}.feedback.error{color:#a03933}.feedback.success{color:#2e6b40}.contact{background:#e2eadb;border-radius:var(--radius);padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.contact h2{margin-bottom:14px}.contact p{margin:0;color:#465c48}.details{display:grid;gap:8px;align-content:center}.detail{padding:10px 0;border-bottom:1px solid #c8d7c3}.detail span{font-size:13px;color:#5d735e;display:block}.detail strong{font-size:16px}.site-footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.toast{position:fixed;bottom:20px;right:20px;background:var(--dark);color:white;border-radius:10px;padding:12px 18px;font-size:14px;z-index:20;box-shadow:0 8px 25px #173a2b33;max-width:calc(100vw - 40px)}[hidden]{display:none!important}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-copy{padding:35px}.nav{gap:12px}nav{gap:15px}.hero-inner{min-height:360px}.order-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){html{scroll-padding-top:125px}.wrap{width:calc(100% - 30px)}.nav{flex-wrap:wrap;padding:12px 0;gap:10px}.brand{font-size:20px}.brandmark{width:33px;height:33px}nav{width:100%;order:3;justify-content:space-between;gap:7px;font-size:13px}.nav>.button{margin-left:auto;font-size:13px;min-height:37px;padding:7px 10px}.hero{padding:20px 0 37px}.hero-inner{grid-template-columns:1fr}.hero-photo{min-height:250px;order:-1}.hero-copy{padding:28px}.section{padding-bottom:42px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:13px}.product-top{display:block}.status{display:inline-block;margin-top:9px}.food{width:58px;height:58px}.section-title{align-items:flex-start;flex-direction:column;gap:3px}.search{width:100%}.search input{flex:1;min-width:120px}.order-grid,.contact{grid-template-columns:1fr}.panel{padding:18px}.contact{padding:24px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script src="catalog.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#uvod" class="brand" aria-label="Fresh Greens – úvod"><span class="brandmark" aria-hidden="true"></span>Fresh Greens</a>
+<nav aria-label="Hlavní navigace"><a href="#uvod">Úvod</a><a href="#nabidka">Nabídka</a><a href="#objednavka">Objednávka</a><a href="#kontakt">O nás</a></nav>
+<a href="#objednavka" class="button">Košík <span class="cart-count" id="cartCount">0</span></a>
+</div></header>
+<main>
+<section id="uvod" class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">Ovoce · Zelenina · Bylinky</p><h1>Čerstvost na dosah.</h1><p>Prohlédněte si aktuální nabídku Fresh Greens, ověřte dostupnost a objednejte si své oblíbené potraviny.</p><div class="actions"><a href="#nabidka" class="button">Prohlédnout nabídku <span aria-hidden="true">→</span></a></div></div><div class="hero-photo" role="img" aria-label="Čerstvá zelenina a ovoce na farmářském trhu"></div></div></section>
+<section id="nabidka" class="section"><div class="wrap">
+<div class="section-title"><div><h2>Aktuální nabídka</h2><p>Vyberte si potraviny podle dostupnosti.</p></div><div class="timestamp" id="updated" hidden></div></div>
+<div class="demo" id="demo" hidden>Ukázková nabídka – sortiment a skladové stavy zatím nejsou potvrzeny. Objednávky v tomto režimu jsou pouze zkušební.</div>
+<div class="filters"><div class="tabs" id="tabs" aria-label="Kategorie potravin"></div><div class="search"><input id="search" type="search" placeholder="Hledat potraviny…" aria-label="Hledat potraviny"><label class="check"><input type="checkbox" id="inStock"> Jen dostupné</label></div></div>
+<div class="products" id="products" aria-live="polite"></div><noscript>Pro zobrazení nabídky a objednávky povolte JavaScript.</noscript>
+</div></section>
+<section id="objednavka" class="section"><div class="wrap"><div class="section-title"><div><h2>Vaše objednávka</h2><p>Objednávku vyřídíme po potvrzení dostupnosti a termínu.</p></div></div><div class="order-grid">
+<div class="panel"><h3>Vybrané potraviny</h3><div id="cart"></div><div class="order-total"><span>Celkem</span><span id="total">—</span></div><p class="hint">Konečnou cenu a dostupnost potvrdíme při vyřízení objednávky.</p><a class="button secondary" href="#nabidka" style="margin-top:18px">Přidat další potraviny</a></div>
+<form class="panel" id="orderForm"><h3>Kontaktní údaje</h3><div class="form-grid">
+<label class="field">Jméno a příjmení (IC)<input name="name" required maxlength="100" placeholder="Jméno postavy" autocomplete="off"></label>
+<label class="field">Telefon (IC)<input name="phone" type="tel" required maxlength="50" placeholder="Herní telefon" autocomplete="off"></label>
+<label class="field full">Poznámka k objednávce (nepovinné)<textarea name="note" maxlength="1000" placeholder="Například preferovaný čas vyzvednutí…"></textarea></label>
+</div><p class="hint">Zadávejte pouze herní údaje. Objednávka je žádostí o potvrzení, nikoli rezervací skladu. Údaje z formuláře budou předány službě FormSubmit pro doručení obchodu.</p>
+<div class="submit-row"><button type="submit" class="button" id="submit">Odeslat objednávku <span aria-hidden="true">→</span></button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+</form>
+</div></div></section>
+<section id="kontakt" class="section"><div class="wrap contact"><div><h2>O Fresh Greens</h2><p>Fresh Greens je obchod zaměřený na čerstvé ovoce, zeleninu a další potraviny. Naším cílem je nabídnout přehledný výběr a pohodlné objednávání.</p></div><div class="details" id="details"><div class="detail"><span>Objednávky</span><strong>Prostřednictvím formuláře na tomto webu</strong></div></div></div></section>
+</main><footer class="site-footer"><div class="wrap footer-row"><strong>Fresh Greens</strong><span>Fiktivní obchod • Roleplay / SkimoRP</span><a href="#uvod">Zpět nahoru ↑</a></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const cfg=window.FRESH_GREENS;
+  const $=id=>document.getElementById(id);
+  if(!cfg||!Array.isArray(cfg.products)){ $('products').textContent='Nabídku se nepodařilo načíst. Zkuste obnovit stránku.'; $('submit').disabled=true;return; }
+  const products=cfg.products, statuses={available:'Skladem',limited:'Omezené množství',unavailable:'Vyprodáno',unknown:'Nepotvrzeno'};
+  const available=p=>p.status==='available'||p.status==='limited';
+  const price=p=>typeof p.price==='number'&&Number.isFinite(p.price)&&p.price>=0;
+  const money=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:2}).format(n);
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+  const cart=new Map(), categories=['Vše',...new Set(products.map(p=>p.category))];let current='Vše',timer, sending=false;
+  const recipient=typeof cfg.orderRecipient==='string'?cfg.orderRecipient.trim():'';
+  function ready(){return Boolean(recipient)}
+  if(cfg.demo){$('submit').textContent='Odeslat zkušební objednávku →';}
+  function flash(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400)}
+  function feedback(text,cls=''){ $('feedback').textContent=text; $('feedback').className='feedback '+cls; }
+  if(cfg.demo)$('demo').hidden=false;
+  if(cfg.updated){$('updated').hidden=false;$('updated').textContent='Aktualizováno: '+cfg.updated;}
+  for(const [label,val] of [['Provozovna',cfg.location],['Otevírací doba',cfg.hours]])if(val){const row=el('div','detail');row.append(el('span','',label),el('strong','',val));$('details').append(row)}
+  function renderTabs(){ $('tabs').replaceChildren();categories.forEach(cat=>{const b=el('button','tab'+(current===cat?' active':''),cat);b.type='button';b.setAttribute('aria-pressed',String(current===cat));b.onclick=()=>{current=cat;renderTabs();renderProducts()};$('tabs').append(b)})}
+  function normalize(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  function renderProducts(){
+    const query=normalize($('search').value.trim());$('products').replaceChildren();
+    const filtered=products.filter(p=>(current==='Vše'||p.category===current)&&(!query||normalize(p.name).includes(query))&&(!$('inStock').checked||available(p)));
+    if(!filtered.length){$('products').append(el('div','no-results','Žádné potraviny neodpovídají výběru.'));return}
+    filtered.forEach(p=>{
+      const card=el('article','product'),top=el('div','product-top'),icon=el('span','food',p.icon||'🌱');icon.setAttribute('aria-hidden','true');
+      const status=Object.hasOwn(statuses,p.status)?p.status:'unknown';top.append(icon,el('span','status '+status,statuses[status]));
+      const b=el('button','button secondary',available(p)?'+ Přidat do košíku':'Není dostupné');b.type='button';b.disabled=!available(p);
+      b.onclick=()=>{cart.set(p.id,Math.min(999,(cart.get(p.id)||0)+1));renderCart();flash(p.name+' – přidáno do košíku')};
+      card.append(top,el('span','category',p.category),el('h3','',p.name),el('p','price',price(p)?money(p.price)+' / '+p.unit:'Cena na dotaz / '+p.unit),b);$('products').append(card)
+    })
+  }
+  function change(p,value,refresh=true){if(!Number.isFinite(value))return;const q=Math.min(999,Math.max(1,Math.round(value)));cart.set(p.id,q);if(refresh)renderCart();else updateTotal()}
+  function updateTotal(){
+    $('cartCount').textContent=String(cart.size);let sum=0,unknown=false;
+    for(const [id,q] of cart){const p=products.find(x=>x.id===id);if(!p)continue;if(price(p))sum+=p.price*q;else unknown=true}
+    $('total').textContent=!cart.size?'—':unknown?(sum?money(sum)+' + cena na dotaz':'Na dotaz'):money(sum);
+    $('submit').disabled=!cart.size||!ready()||sending;
+    if(!ready()&&!sending)feedback('Objednávky zatím nejsou aktivní.','');
+  }
+  function renderCart(){
+    $('cart').replaceChildren();
+    if(!cart.size)$('cart').append(el('p','empty-cart','Košík je zatím prázdný.'));
+    for(const [id,q] of cart){
+      const p=products.find(x=>x.id===id);if(!p||!available(p)){cart.delete(id);continue}
+      const row=el('div','cart-line'),name=el('div');name.append(el('strong','',p.name),el('small','',p.unit+' · '+(price(p)?money(p.price):'cena na dotaz')));
+      const step=el('div','stepper'),minus=el('button','', '−'),plus=el('button','','+'),input=el('input');minus.type=plus.type='button';minus.setAttribute('aria-label','Snížit množství '+p.name);plus.setAttribute('aria-label','Zvýšit množství '+p.name);
+      input.type='number';input.min='1';input.max='999';input.step='1';input.value=q;input.setAttribute('aria-label','Množství '+p.name+' v '+p.unit);
+      minus.onclick=()=>change(p,cart.get(id)-1);plus.onclick=()=>change(p,cart.get(id)+1);input.onchange=()=>{change(p,Number(input.value),false);input.value=cart.get(id)};
+      step.append(minus,input,plus);const remove=el('button','remove','×');remove.type='button';remove.setAttribute('aria-label','Odebrat '+p.name);remove.onclick=()=>{cart.delete(id);renderCart()};row.append(name,step,remove);$('cart').append(row)
+    }updateTotal()
+  }
+  $('search').addEventListener('input',renderProducts);$('inStock').addEventListener('change',renderProducts);
+  $('orderForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(!ready()||!cart.size||sending)return;
+    const fd=new FormData(e.target);const lines=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id);return p.name+': '+q+' '+p.unit});
+    const body={_subject:cfg.demo?'Fresh Greens – ZKUŠEBNÍ objednávka':'Fresh Greens – nová objednávka',_template:'table','Jméno postavy':String(fd.get('name')).trim(),'Telefon (IC)':String(fd.get('phone')).trim(),'Potraviny':lines.join('\n'),'Předběžná cena':$('total').textContent,'Poznámka':String(fd.get('note')).trim()||'Bez poznámky'};
+    if(!body['Jméno postavy']||!body['Telefon (IC)']){feedback('Vyplňte jméno postavy a herní telefon.','error');return}
+    sending=true;updateTotal();feedback('Odesílám objednávku…');
+    try{
+      const response=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(recipient),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+      const result=await response.json();if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Doručení nepotvrzeno');
+      cart.clear();e.target.reset();renderCart();feedback(cfg.demo?'Zkušební objednávka byla přijata službou pro odeslání. Ověřte doručení e-mailu a případnou aktivaci.':'Objednávka byla přijata službou pro odeslání. Vyčkejte na potvrzení obchodu.','success');
+    }catch{feedback('Odeslání se nepodařilo potvrdit. Objednávka zůstala v košíku; zkuste ji odeslat později.','error')}
+    finally{sending=false;updateTotal()}
+  });
+  renderTabs();renderProducts();renderCart();
+});
+</script></body></html>
