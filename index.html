@@ -32,6 +32,9 @@
 <form class="panel" id="orderForm"><h3>Kontaktní údaje</h3><div class="form-grid">
 <label class="field">Jméno a příjmení (IC)<input name="name" required maxlength="100" placeholder="Jméno postavy" autocomplete="off"></label>
 <label class="field">Telefon (IC)<input name="phone" type="tel" required maxlength="50" placeholder="Herní telefon" autocomplete="off"></label>
+<label class="field full">E-mail (post.ic)
+    <input name="postic" type="email" placeholder="jmeno@post.ic" maxlength="100">
+</label>
 <label class="field full">Poznámka k objednávce (nepovinné)<textarea name="note" maxlength="1000" placeholder="Například preferovaný čas vyzvednutí…"></textarea></label>
 </div><p class="hint">Zadávejte pouze herní údaje. Objednávka je žádostí o potvrzení, nikoli rezervací skladu. Údaje z formuláře budou předány službě FormSubmit pro doručení obchodu.</p>
 <div class="submit-row"><button type="submit" class="button" id="submit">Odeslat objednávku <span aria-hidden="true">→</span></button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
@@ -99,6 +102,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const fd=new FormData(e.target);const lines=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id);return p.name+': '+q+' '+p.unit});
     const body={_subject:cfg.demo?'Fresh Greens – ZKUŠEBNÍ objednávka':'Fresh Greens – nová objednávka',_template:'table','Jméno postavy':String(fd.get('name')).trim(),'Telefon (IC)':String(fd.get('phone')).trim(),'Potraviny':lines.join('\n'),'Předběžná cena':$('total').textContent,'Poznámka':String(fd.get('note')).trim()||'Bez poznámky'};
     if(!body['Jméno postavy']||!body['Telefon (IC)']){feedback('Vyplňte jméno postavy a herní telefon.','error');return}
+body['E-mail (post.ic)'] = String(fd.get('postic') || '').trim() || 'Neuveden';
 const form = document.createElement('form');
 form.method = 'POST';
 form.action = 'https://formspree.io/f/xdezlokp';
