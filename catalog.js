@@ -13,16 +13,18 @@ window.FRESH_GREENS = {
   // category: "Ovoce", "Zelenina", "Bylinky" nebo vlastní kategorie.
   // price: null = cena na dotaz; číslo = cena v Kč za uvedenou jednotku.
   products: [
-    { id: "apple", name: "Jablka", category: "Ovoce", unit: "kg", status: "available", price: null, icon: "🍎" },
-    { id: "banana", name: "Banány", category: "Ovoce", unit: "kg", status: "available", price: null, icon: "🍌" },
-    { id: "strawberry", name: "Jahody", category: "Ovoce", unit: "kg", status: "limited", price: null, icon: "🍓" },
-    { id: "orange", name: "Pomeranče", category: "Ovoce", unit: "kg", status: "unavailable", price: null, icon: "🍊" },
+    { id: "radish", name: "Ředkvičky", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🌱" },
+    { id: "lettuce", name: "Salát", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🥬" },
+    { id: "cabbage", name: "Zelí", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🥬" },
     { id: "tomato", name: "Rajčata", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🍅" },
+    { id: "pepper", name: "Papriky", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🫑" },
+    { id: "cucumber", name: "Okurky", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🥒" },
     { id: "carrot", name: "Mrkev", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🥕" },
-    { id: "lettuce", name: "Hlávkový salát", category: "Zelenina", unit: "ks", status: "available", price: null, icon: "🥬" },
-    { id: "cucumber", name: "Okurky", category: "Zelenina", unit: "ks", status: "limited", price: null, icon: "🥒" },
-    { id: "broccoli", name: "Brokolice", category: "Zelenina", unit: "ks", status: "unavailable", price: null, icon: "🥦" },
-    { id: "basil", name: "Bazalka", category: "Bylinky", unit: "ks", status: "available", price: null, icon: "🌿" }
+    { id: "strawberry", name: "Jahody", category: "Ovoce", unit: "kg", status: "available", price: null, icon: "🍓" },
+    { id: "grapes", name: "Hrozny", category: "Ovoce", unit: "kg", status: "available", price: null, icon: "🍇" },
+    { id: "eggplant", name: "Lilky", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🍆" },
+    { id: "watermelon", name: "Melouny", category: "Ovoce", unit: "kg", status: "available", price: null, icon: "🍉" },
+    { id: "pumpkin", name: "Dýně", category: "Zelenina", unit: "kg", status: "available", price: null, icon: "🎃" },
   ],
   demo: true // Před zveřejněním skutečné nabídky změň na false.
 };
