@@ -23,7 +23,7 @@
 <section id="uvod" class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">Ovoce · Zelenina · Bylinky</p><h1>Čerstvost na dosah.</h1><p>Prohlédněte si aktuální nabídku Fresh Greens, ověřte dostupnost a objednejte si své oblíbené potraviny.</p><div class="actions"><a href="#nabidka" class="button">Prohlédnout nabídku <span aria-hidden="true">→</span></a></div></div><div class="hero-photo" role="img" aria-label="Čerstvá zelenina a ovoce na farmářském trhu"></div></div></section>
 <section id="nabidka" class="section"><div class="wrap">
 <div class="section-title"><div><h2>Aktuální nabídka</h2><p>Vyberte si potraviny podle dostupnosti.</p></div><div class="timestamp" id="updated" hidden></div></div>
-<div class="demo" id="demo" hidden>Ukázková nabídka – sortiment a skladové stavy zatím nejsou potvrzeny. Objednávky v tomto režimu jsou pouze zkušební.</div>
+<div class="demo">Ceny našich produktů vycházejí z cen farmářského trhu a zohledňují náklady na pěstování, sklizeň, dopravu, skladování a provoz prodejny.</div>
 <div class="filters"><div class="tabs" id="tabs" aria-label="Kategorie potravin"></div><div class="search"><input id="search" type="search" placeholder="Hledat potraviny…" aria-label="Hledat potraviny"><label class="check"><input type="checkbox" id="inStock"> Jen dostupné</label></div></div>
 <div class="products" id="products" aria-live="polite"></div><noscript>Pro zobrazení nabídky a objednávky povolte JavaScript.</noscript>
 </div></section>
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const products=cfg.products, statuses={available:'Skladem',limited:'Omezené množství',unavailable:'Vyprodáno',unknown:'Nepotvrzeno'};
   const available=p=>p.status==='available'||p.status==='limited';
   const price=p=>typeof p.price==='number'&&Number.isFinite(p.price)&&p.price>=0;
-  const money=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:2}).format(n);
+  const money=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',minimumFractionDigits:0,maximumFractionDigits:0}).format(n);
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const cart=new Map(), categories=['Vše',...new Set(products.map(p=>p.category))];let current='Vše',timer, sending=false;
   const recipient=typeof cfg.orderRecipient==='string'?cfg.orderRecipient.trim():'';
@@ -99,13 +99,20 @@ document.addEventListener('DOMContentLoaded',()=>{
     const fd=new FormData(e.target);const lines=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id);return p.name+': '+q+' '+p.unit});
     const body={_subject:cfg.demo?'Fresh Greens – ZKUŠEBNÍ objednávka':'Fresh Greens – nová objednávka',_template:'table','Jméno postavy':String(fd.get('name')).trim(),'Telefon (IC)':String(fd.get('phone')).trim(),'Potraviny':lines.join('\n'),'Předběžná cena':$('total').textContent,'Poznámka':String(fd.get('note')).trim()||'Bez poznámky'};
     if(!body['Jméno postavy']||!body['Telefon (IC)']){feedback('Vyplňte jméno postavy a herní telefon.','error');return}
-    sending=true;updateTotal();feedback('Odesílám objednávku…');
-    try{
-      const response=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(recipient),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
-      const result=await response.json();if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Doručení nepotvrzeno');
-      cart.clear();e.target.reset();renderCart();feedback(cfg.demo?'Zkušební objednávka byla přijata službou pro odeslání. Ověřte doručení e-mailu a případnou aktivaci.':'Objednávka byla přijata službou pro odeslání. Vyčkejte na potvrzení obchodu.','success');
-    }catch{feedback('Odeslání se nepodařilo potvrdit. Objednávka zůstala v košíku; zkuste ji odeslat později.','error')}
-    finally{sending=false;updateTotal()}
+const form = document.createElement('form');
+form.method = 'POST';
+form.action = 'https://formsubmit.co/' + recipient;
+
+for (const [key, value] of Object.entries(body)) {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = value;
+    form.appendChild(input);
+}
+
+document.body.appendChild(form);
+form.submit();
   });
   renderTabs();renderProducts();renderCart();
 });
