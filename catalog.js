@@ -14,13 +14,13 @@ window.FRESH_GREENS = {
   // price: null = cena na dotaz; číslo = cena v Kč za uvedenou jednotku.
   products: [
     { id: "radish", name: "Ředkvičky", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🌱" },
-    { id: "lettuce", name: "Salát", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🥬" },
-    { id: "cabbage", name: "Zelí", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🥬" },
+    { id: "lettuce", name: "Salát", category: "Zelenina", unit: "ks", status: "available", price: 500, icon: "🥬" },
+    { id: "cabbage", name: "Zelí", category: "Zelenina", unit: "ks", status: "available", price: 500, icon: "🥬" },
     { id: "tomato", name: "Rajčata", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🍅" },
     { id: "pepper", name: "Papriky", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🫑" },
     { id: "cucumber", name: "Okurky", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🥒" },
-    { id: "carrot", name: "Mrkev", category: "Zelenina", unit: "ks", status: "unavailable", price: 500, icon: "🥕" },
-    { id: "strawberry", name: "Jahody", category: "Ovoce", unit: "ks", status: "unavailable", price: 500, icon: "🍓" },
+    { id: "carrot", name: "Mrkev", category: "Zelenina", unit: "ks", status: "available", price: 500, icon: "🥕" },
+    { id: "strawberry", name: "Jahody", category: "Ovoce", unit: "ks", status: "available", price: 500, icon: "🍓" },
     { id: "grapes", name: "Hrozny", category: "Ovoce", unit: "ks", status: "unavailable", price: 800, icon: "🍇" },
     { id: "eggplant", name: "Lilky", category: "Zelenina", unit: "ks", status: "unavailable", price: 800, icon: "🍆" },
     { id: "watermelon", name: "Melouny", category: "Ovoce", unit: "ks", status: "unavailable", price: 2000, icon: "🍉" },
