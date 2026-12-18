@@ -101,7 +101,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     e.preventDefault();if(!ready()||!cart.size||sending)return;
     const fd=new FormData(e.target);const lines=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id);return p.name+': '+q+' '+p.unit});
     const body={_subject:cfg.demo?'Fresh Greens – ZKUŠEBNÍ objednávka':'Fresh Greens – nová objednávka',_template:'table','Jméno postavy':String(fd.get('name')).trim(),'Telefon (IC)':String(fd.get('phone')).trim(),'Potraviny':lines.join('\n'),'Předběžná cena':$('total').textContent,'Poznámka':String(fd.get('note')).trim()||'Bez poznámky'};
-    if(!body['Jméno postavy']||!body['Telefonní číslo']){feedback('Vyplňte jméno postavy a vaše telefonní číslo.','error');return}
+    if (!String(fd.get('name') || '').trim() || !String(fd.get('phone') || '').trim()) {
+    feedback('Vyplňte jméno a telefonní číslo.', 'error');
+    return;
+}
 body['E-mail (post.ic)'] = String(fd.get('postic') || '').trim() || 'Neuveden';
 const form = document.createElement('form');
 form.method = 'POST';
