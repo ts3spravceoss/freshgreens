@@ -106,20 +106,38 @@ document.addEventListener('DOMContentLoaded',()=>{
     return;
 }
 body['E-mail (post.ic)'] = String(fd.get('postic') || '').trim() || 'Neuveden';
-const form = document.createElement('form');
-form.method = 'POST';
-form.action = 'https://formspree.io/f/xdezlokp';
+sending = true;
+updateTotal();
+feedback('Odesílám objednávku...');
 
-for (const [key, value] of Object.entries(body)) {
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = key;
-    input.value = value;
-    form.appendChild(input);
+const controller = new AbortController();
+const timeout = setTimeout(() => controller.abort(), 15000);
+
+try {
+    const response = await fetch('https://formspree.io/f/xdezlokp', {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json'
+        },
+        body: new URLSearchParams(body),
+        signal: controller.signal
+    });
+
+    if (response.ok) {
+        cart.clear();
+        e.target.reset();
+        renderCart();
+        feedback('Vaše objednávka byla úspěšně odeslána. Děkujeme za nákup!', 'success');
+    } else {
+        feedback('Objednávku se nepodařilo odeslat.', 'error');
+    }
+} catch (error) {
+    feedback('Odeslání objednávky se nepodařilo potvrdit. Kontaktujte prodejce.', 'error');
+} finally {
+    clearTimeout(timeout);
+    sending = false;
+    updateTotal();
 }
-
-document.body.appendChild(form);
-form.submit();
   });
   renderTabs();renderProducts();renderCart();
 });
